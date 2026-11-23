@@ -5,7 +5,7 @@ interface Props {
   description: string;
   stack: string[];
   githubUrl: string;
-  demoUrl: string;
+  demoUrl?: string;
   comingSoon?: boolean;
 }
 
@@ -41,14 +41,16 @@ const { image, name, description, stack, githubUrl, demoUrl, comingSoon = false 
             >
               GitHub
             </a>
-            <a
-              href={demoUrl}
-              target="_blank"
-              rel="noreferrer"
-              class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:px-4 sm:py-2"
-            >
-              Demo
-            </a>
+            {demoUrl && (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:px-4 sm:py-2"
+              >
+                Demo
+              </a>
+            )}
           </>
         ) : (
           <div class="h-8 sm:h-9 flex items-end">
